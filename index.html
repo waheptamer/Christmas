@@ -1,0 +1,1515 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>كبسولة رأس السنة 2027 | هدايا تحت الشجرة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-main: #111216;
+        --bg-gradient: radial-gradient(circle at top, #1f212a 0%, #0d0e11 70%);
+        --card-bg: rgba(28, 30, 38, 0.78);
+        --card-border: rgba(212, 175, 55, 0.28);
+        --text-main: #f5f3ee;
+        --text-muted: #a6a9b6;
+        --accent: #d4af37;
+        --accent-hover: #e5c158;
+        --accent-soft: rgba(212, 175, 55, 0.14);
+        --input-bg: rgba(15, 16, 20, 0.85);
+        --shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      }
+
+      [data-theme="light"] {
+        --bg-main: #f8f5ee;
+        --bg-gradient: radial-gradient(circle at top, #fffdf8 0%, #efe9dc 80%);
+        --card-bg: rgba(255, 255, 255, 0.84);
+        --card-border: rgba(184, 146, 36, 0.35);
+        --text-main: #1c1e26;
+        --text-muted: #5a5d6c;
+        --accent: #b89224;
+        --accent-hover: #9f7c1b;
+        --accent-soft: rgba(184, 146, 36, 0.12);
+        --input-bg: rgba(255, 255, 255, 0.94);
+        --shadow: 0 18px 40px rgba(92, 74, 30, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Cairo", sans-serif;
+      }
+
+      body {
+        min-height: 100vh;
+        background: var(--bg-gradient);
+        color: var(--text-main);
+        overflow-x: hidden;
+        transition:
+          background 0.35s ease,
+          color 0.35s ease;
+      }
+
+      #particles-canvas,
+      #confetti-canvas {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+      #confetti-canvas {
+        z-index: 999;
+      }
+
+      .app-container {
+        position: relative;
+        z-index: 1;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 20px 16px 60px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        padding: 12px 18px;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 18px;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 1.1rem;
+        color: var(--accent);
+        cursor: pointer;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .icon-btn {
+        background: var(--accent-soft);
+        border: 1px solid var(--card-border);
+        color: var(--text-main);
+        padding: 8px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.88rem;
+        transition: all 0.25s ease;
+      }
+      .icon-btn:hover {
+        border-color: var(--accent);
+        transform: translateY(-1px);
+      }
+
+      .card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 24px;
+        padding: 28px 24px;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: var(--shadow);
+        margin-bottom: 22px;
+        animation: fadeUp 0.45s ease;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-title {
+        font-size: clamp(1.55rem, 4vw, 2.25rem);
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 10px;
+        line-height: 1.35;
+      }
+      .hero-title span {
+        color: var(--accent);
+      }
+      .hero-subtitle {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.98rem;
+        max-width: 560px;
+        margin: 0 auto 24px;
+      }
+
+      .countdown-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        max-width: 520px;
+        margin: 0 auto 24px;
+      }
+      .time-box {
+        background: var(--input-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 16px;
+        padding: 14px 8px;
+        text-align: center;
+      }
+      .time-val {
+        font-size: clamp(1.4rem, 3.5vw, 2rem);
+        font-weight: 800;
+        color: var(--accent);
+        line-height: 1.1;
+      }
+      .time-lbl {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+
+      .form-group {
+        margin-bottom: 18px;
+      }
+      label {
+        display: block;
+        font-weight: 700;
+        font-size: 0.92rem;
+        margin-bottom: 8px;
+        color: var(--text-main);
+      }
+      input[type="text"],
+      textarea {
+        width: 100%;
+        background: var(--input-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 14px;
+        padding: 13px 16px;
+        color: var(--text-main);
+        font-size: 0.98rem;
+        outline: none;
+        transition: border-color 0.25s ease;
+      }
+      input[type="text"]:focus,
+      textarea:focus {
+        border-color: var(--accent);
+      }
+      textarea {
+        min-height: 115px;
+        resize: vertical;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px 22px;
+        border-radius: 14px;
+        border: none;
+        font-weight: 700;
+        font-size: 0.98rem;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        text-decoration: none;
+      }
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent), #b68d1e);
+        color: #111216;
+        width: 100%;
+        box-shadow: 0 8px 20px rgba(212, 175, 55, 0.25);
+      }
+      .btn-primary:hover:not(:disabled) {
+        background: linear-gradient(135deg, var(--accent-hover), var(--accent));
+        transform: translateY(-2px);
+      }
+      .btn-secondary {
+        background: var(--accent-soft);
+        color: var(--text-main);
+        border: 1px solid var(--card-border);
+      }
+      .btn-secondary:hover {
+        border-color: var(--accent);
+      }
+
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .btn-row .btn {
+        flex: 1;
+        min-width: 140px;
+      }
+
+      .view {
+        display: none;
+      }
+      .view.active {
+        display: block;
+      }
+
+      .gift-picker {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      @media (min-width: 600px) {
+        .gift-picker {
+          grid-template-columns: repeat(6, 1fr);
+        }
+      }
+      .gift-option {
+        background: var(--input-bg);
+        border: 2px solid transparent;
+        border-radius: 16px;
+        padding: 12px 6px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+      .gift-option:hover {
+        transform: translateY(-3px);
+        border-color: var(--card-border);
+      }
+      .gift-option.selected {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        box-shadow: 0 0 18px rgba(212, 175, 55, 0.22);
+      }
+      .gift-option svg {
+        width: 52px;
+        height: 52px;
+        display: block;
+        margin: 0 auto 6px;
+      }
+      .gift-option span {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--text-muted);
+      }
+
+      .emoji-picker {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .emoji-btn {
+        background: var(--input-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        width: 42px;
+        height: 42px;
+        font-size: 1.25rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .emoji-btn.selected {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+        transform: scale(1.1);
+      }
+
+      .share-link-box {
+        display: flex;
+        gap: 10px;
+        margin-top: 8px;
+        flex-wrap: wrap;
+      }
+      .share-link-box input {
+        flex: 1;
+        min-width: 200px;
+        direction: ltr;
+        text-align: left;
+      }
+
+      .tree-header-stats {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 18px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--card-border);
+      }
+      .gift-counter-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--accent-soft);
+        border: 1px solid var(--accent);
+        padding: 8px 18px;
+        border-radius: 999px;
+        font-weight: 800;
+        color: var(--accent);
+        font-size: 1rem;
+      }
+
+      .tree-stage {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 18px 10px 26px;
+        border-radius: 22px;
+        background: radial-gradient(
+          circle at 50% 35%,
+          rgba(212, 175, 55, 0.12),
+          transparent 65%
+        );
+        overflow: hidden;
+      }
+
+      .christmas-tree-svg {
+        width: 100%;
+        max-width: 310px;
+        height: auto;
+        filter: drop-shadow(0 18px 25px rgba(0, 0, 0, 0.35));
+        z-index: 1;
+      }
+
+      .bulb {
+        animation: twinkle 2.2s infinite ease-in-out;
+      }
+      .bulb:nth-child(2n) {
+        animation-delay: 0.7s;
+      }
+      .bulb:nth-child(3n) {
+        animation-delay: 1.4s;
+      }
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.35;
+          transform: scale(0.85);
+        }
+      }
+      .tree-star {
+        transform-origin: 150px 30px;
+        animation: starGlow 2.8s infinite ease-in-out;
+      }
+      @keyframes starGlow {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 8px #ffd700);
+          transform: scale(1);
+        }
+        50% {
+          filter: drop-shadow(0 0 18px #ffea70);
+          transform: scale(1.08);
+        }
+      }
+
+      .gifts-under-tree {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: flex-end;
+        gap: 14px;
+        margin-top: -26px;
+        z-index: 2;
+        max-width: 720px;
+        width: 100%;
+        padding: 0 12px;
+      }
+
+      .gift-item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: pointer;
+        transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        padding: 8px 6px 4px;
+        border-radius: 14px;
+      }
+      .gift-item:hover {
+        transform: translateY(-8px) scale(1.06);
+      }
+      .gift-item svg {
+        width: 76px;
+        height: 76px;
+        filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35));
+      }
+      .gift-lock-badge {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--card-bg);
+        border: 1px solid var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.72rem;
+      }
+      .gift-label {
+        margin-top: 6px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        padding: 2px 10px;
+        border-radius: 999px;
+        max-width: 110px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.72);
+        backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 500;
+        padding: 16px;
+      }
+      .modal-overlay.open {
+        display: flex;
+      }
+      .modal-card {
+        background: var(--bg-main);
+        border: 1px solid var(--accent);
+        border-radius: 24px;
+        max-width: 440px;
+        width: 100%;
+        padding: 28px 24px;
+        text-align: center;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+        animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      @keyframes popIn {
+        from {
+          opacity: 0;
+          transform: scale(0.85);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      .modal-gift-icon svg {
+        width: 88px;
+        height: 88px;
+        margin-bottom: 12px;
+      }
+      .modal-sender {
+        font-weight: 800;
+        color: var(--accent);
+        font-size: 1.15rem;
+        margin-bottom: 10px;
+      }
+      .modal-message {
+        background: var(--accent-soft);
+        border: 1px solid var(--card-border);
+        border-radius: 16px;
+        padding: 18px;
+        font-size: 1.05rem;
+        line-height: 1.7;
+        margin-bottom: 18px;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%) translateY(100px);
+        background: var(--accent);
+        color: #111216;
+        padding: 10px 22px;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: 0.92rem;
+        z-index: 1000;
+        transition: transform 0.35s ease;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+        text-align: center;
+        max-width: 92vw;
+      }
+      .toast.show {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .empty-tree {
+        text-align: center;
+        color: var(--text-muted);
+        padding: 20px;
+        font-size: 0.95rem;
+      }
+
+      .checkbox-inline {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .note-box {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: var(--accent-soft);
+        border: 1px solid var(--card-border);
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="particles-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="app-container">
+      <header>
+        <div class="brand" id="nav-home">
+          <span>🎄</span>
+          <span>كبسولة 2027</span>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="nav-inbox">
+            🎁 شجرتي (<span id="header-count">0</span>)
+          </button>
+          <button class="icon-btn" id="theme-toggle">☀️ فاتح</button>
+        </div>
+      </header>
+
+      <!-- 1. Home View -->
+      <section id="view-home" class="view active">
+        <div class="card">
+          <h1 class="hero-title">
+            ابعت لينك لصحابك وخليهم يسيبولك <span>هدايا تحت الشجرة</span>
+          </h1>
+          <p class="hero-subtitle">
+            كل صاحب هيبعتلك رسالة هيختار شكل علبة الهدية، وتترص لايف تحت شجرة
+            الكريسماس ومحدش هيقدر يفتحها غير ليلة رأس السنة 2027!
+          </p>
+
+          <div class="countdown-grid">
+            <div class="time-box">
+              <div class="time-val" id="cd-days">00</div>
+              <div class="time-lbl">يوم</div>
+            </div>
+            <div class="time-box">
+              <div class="time-val" id="cd-hours">00</div>
+              <div class="time-lbl">ساعة</div>
+            </div>
+            <div class="time-box">
+              <div class="time-val" id="cd-mins">00</div>
+              <div class="time-lbl">دقيقة</div>
+            </div>
+            <div class="time-box">
+              <div class="time-val" id="cd-secs">00</div>
+              <div class="time-lbl">ثانية</div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="owner-name">اكتب اسمك عشان نعملك شجرتك الخاصة:</label>
+            <input
+              type="text"
+              id="owner-name"
+              maxlength="60"
+              placeholder="مثال: وهيب"
+            />
+          </div>
+
+          <button class="btn btn-primary" id="create-tree-btn">
+            🎄 أنشئ شجرتي وخذ اللينك
+          </button>
+
+          <div
+            id="share-section"
+            style="
+              display: none;
+              margin-top: 22px;
+              padding-top: 18px;
+              border-top: 1px solid var(--card-border);
+            "
+          >
+            <label>1️⃣ اللينك ده ابعته لصحابك عشان يحطولك هدايا:</label>
+            <div class="share-link-box">
+              <input type="text" id="share-link-input" readonly />
+              <button class="btn btn-secondary" id="copy-share-btn">نسخ</button>
+            </div>
+
+            <label style="margin-top: 16px"
+              >2️⃣ اللينك ده احفظه لنفسك عشان تفتح شجرتك من أي جهاز:</label
+            >
+            <div class="share-link-box">
+              <input type="text" id="owner-link-input" readonly />
+              <button class="btn btn-secondary" id="copy-owner-btn">نسخ</button>
+            </div>
+
+            <div class="btn-row">
+              <a
+                class="btn btn-secondary"
+                id="whatsapp-share"
+                target="_blank"
+                rel="noopener noreferrer"
+                >📲 مشاركة على واتساب</a
+              >
+              <button class="btn btn-primary" id="go-to-my-tree-btn">
+                🎁 شوف الهدايا تحت شجرتك
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Send Gift View -->
+      <section id="view-send" class="view">
+        <div class="card">
+          <h2 class="hero-title" style="font-size: 1.55rem">
+            ابعت هدية لـ <span id="target-name-display">صاحبك</span> 🎁
+          </h2>
+          <p class="hero-subtitle">
+            رسالتك هتتحط جوه علبة هدية تحت الشجرة ومش هتتفتح غير يوم 1 يناير
+            2027.
+          </p>
+
+          <div class="form-group">
+            <label>اختار شكل علبة الهدية:</label>
+            <div class="gift-picker" id="gift-picker"></div>
+          </div>
+
+          <div class="form-group">
+            <label>اختار إيموجي معبر:</label>
+            <div class="emoji-picker" id="emoji-picker"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="sender-message">رسالتك ليه في السنة الجديدة:</label>
+            <textarea
+              id="sender-message"
+              maxlength="1500"
+              placeholder="اكتب كل اللي في نفسك... الرسالة مقفولة لحد 2027 ✨"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="anonymous-check" />
+              إرسال كـ مجهول (من غير اسم)
+            </label>
+          </div>
+
+          <div class="form-group" id="sender-name-group">
+            <label for="sender-name">اسمك (اختياري):</label>
+            <input
+              type="text"
+              id="sender-name"
+              maxlength="60"
+              placeholder="اكتب اسمك هنا"
+            />
+          </div>
+
+          <button class="btn btn-primary" id="send-gift-btn">
+            🎁 حط الهدية تحت الشجرة
+          </button>
+
+          <div
+            id="sent-success-box"
+            class="note-box"
+            style="display: none; text-align: center"
+          >
+            🎉 هديتك وصلت واتحطت تحت الشجرة بنجاح! عايز تعمل شجرتك إنت كمان؟
+            <div class="btn-row">
+              <button class="btn btn-secondary" id="make-my-own-btn">
+                🎄 اعمل شجرتك الخاصة
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Inbox / Tree View -->
+      <section id="view-inbox" class="view">
+        <div class="card">
+          <div class="tree-header-stats">
+            <div>
+              <h2 style="font-size: 1.35rem; font-weight: 800">
+                شجرة
+                <span id="inbox-owner-name" style="color: var(--accent)"
+                  >...</span
+                >
+                🎄
+              </h2>
+              <p
+                style="font-size: 0.86rem; color: var(--text-muted)"
+                id="lock-status-text"
+              >
+                الهدايا مقفولة لحد ليلة رأس السنة 1 يناير 2027
+              </p>
+            </div>
+            <div class="gift-counter-badge">
+              <span>🎁</span>
+              <span>جالك <span id="total-gifts-count">0</span> هدايا</span>
+            </div>
+          </div>
+
+          <div class="tree-stage">
+            <svg
+              class="christmas-tree-svg"
+              viewBox="0 0 300 320"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <linearGradient
+                  id="treeGrad1"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stop-color="#1f6f50" />
+                  <stop offset="100%" stop-color="#0f3d2e" />
+                </linearGradient>
+                <linearGradient
+                  id="treeGrad2"
+                  x1="0%"
+                  y1="0%"
+                  x2="100%"
+                  y2="100%"
+                >
+                  <stop offset="0%" stop-color="#195c42" />
+                  <stop offset="100%" stop-color="#0c3225" />
+                </linearGradient>
+              </defs>
+              <rect
+                x="132"
+                y="268"
+                width="36"
+                height="44"
+                rx="5"
+                fill="#5c3a21"
+              />
+              <polygon points="150,35 90,120 210,120" fill="url(#treeGrad1)" />
+              <polygon points="150,82 62,190 238,190" fill="url(#treeGrad2)" />
+              <polygon points="150,138 35,272 265,272" fill="url(#treeGrad1)" />
+              <path
+                d="M110 105 Q150 130 190 105"
+                stroke="#d4af37"
+                stroke-width="3"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <path
+                d="M84 170 Q150 205 216 170"
+                stroke="#d4af37"
+                stroke-width="3.5"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <path
+                d="M58 242 Q150 282 242 242"
+                stroke="#d4af37"
+                stroke-width="4"
+                fill="none"
+                stroke-linecap="round"
+              />
+              <circle class="bulb" cx="130" cy="95" r="5" fill="#ffd700" />
+              <circle class="bulb" cx="170" cy="98" r="4.5" fill="#ff5e5e" />
+              <circle class="bulb" cx="105" cy="155" r="5" fill="#ffea70" />
+              <circle class="bulb" cx="150" cy="145" r="5.5" fill="#ff5e5e" />
+              <circle class="bulb" cx="195" cy="158" r="5" fill="#70d6ff" />
+              <circle class="bulb" cx="85" cy="220" r="5.5" fill="#ffd700" />
+              <circle class="bulb" cx="128" cy="212" r="5" fill="#ff5e5e" />
+              <circle class="bulb" cx="175" cy="222" r="5.5" fill="#ffea70" />
+              <circle class="bulb" cx="218" cy="218" r="5" fill="#70d6ff" />
+              <circle class="bulb" cx="105" cy="256" r="5" fill="#70d6ff" />
+              <circle class="bulb" cx="150" cy="258" r="5.5" fill="#ffd700" />
+              <circle class="bulb" cx="196" cy="255" r="5" fill="#ff5e5e" />
+              <g class="tree-star">
+                <polygon
+                  points="150,8 157,24 174,25 161,36 165,52 150,43 135,52 139,36 126,25 143,24"
+                  fill="#ffd700"
+                />
+              </g>
+            </svg>
+
+            <div class="gifts-under-tree" id="gifts-under-tree">
+              <div class="empty-tree">جاري تحميل الهدايا...</div>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-secondary" id="back-to-share-btn">
+              🔗 نسخ ومشاركة اللينك بتاعي
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Gift Open Modal -->
+    <div class="modal-overlay" id="gift-modal">
+      <div class="modal-card">
+        <div class="modal-gift-icon" id="modal-gift-icon"></div>
+        <div class="modal-sender" id="modal-sender"></div>
+        <div class="modal-message" id="modal-message"></div>
+        <button class="btn btn-primary" id="close-modal-btn">إغلاق</button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+      import {
+        getFirestore,
+        collection,
+        addDoc,
+        doc,
+        setDoc,
+        getDoc,
+        onSnapshot,
+        query,
+        orderBy,
+        serverTimestamp,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+      const firebaseConfig = {
+        apiKey: "AIzaSyAupKDXzA9Bb0jFp_DTooDtsgWXxmpnEXo",
+        authDomain: "christmas-f447a.firebaseapp.com",
+        projectId: "christmas-f447a",
+        storageBucket: "christmas-f447a.firebasestorage.app",
+        messagingSenderId: "348690087951",
+        appId: "1:348690087951:web:f89f2664507d14d3e2a37a",
+        measurementId: "G-MY2M01E901",
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      const TARGET_DATE = new Date("2027-01-01T00:00:00").getTime();
+
+      const GIFT_STYLES = [
+        {
+          id: "red-gold",
+          name: "أحمر × ذهبي",
+          box: "#c0392b",
+          lid: "#e74c3c",
+          ribbon: "#ffd700",
+        },
+        {
+          id: "charcoal-gold",
+          name: "فحمي × ذهبي",
+          box: "#23252d",
+          lid: "#323540",
+          ribbon: "#d4af37",
+        },
+        {
+          id: "emerald-gold",
+          name: "زمردي × ذهبي",
+          box: "#145a32",
+          lid: "#1e8449",
+          ribbon: "#f4d03f",
+        },
+        {
+          id: "royal-silver",
+          name: "كحلي × فضي",
+          box: "#1a237e",
+          lid: "#283593",
+          ribbon: "#e0e0e0",
+        },
+        {
+          id: "burgundy-cream",
+          name: "عنابي × كريمي",
+          box: "#641e16",
+          lid: "#7b241c",
+          ribbon: "#f5eef8",
+        },
+        {
+          id: "gold-dark",
+          name: "ذهبي فاخر",
+          box: "#b7950b",
+          lid: "#d4ac0d",
+          ribbon: "#1c1e26",
+        },
+      ];
+
+      const VALID_STYLES = new Set(GIFT_STYLES.map((g) => g.id));
+      const EMOJIS = ["🎁", "🎄", "✨", "❤️", "🥳", "🌟", "🤍", "🎉"];
+      const VALID_EMOJIS = new Set(EMOJIS);
+
+      let selectedGiftStyle = GIFT_STYLES[0].id;
+      let selectedEmoji = EMOJIS[0];
+      let currentTreeId = null;
+      let targetTreeId = null;
+      let cachedGifts = [];
+      let unsubscribeGifts = null;
+      let lastSendTime = 0;
+
+      function safeStyle(styleId) {
+        return VALID_STYLES.has(styleId) ? styleId : GIFT_STYLES[0].id;
+      }
+
+      function safeEmoji(emoji) {
+        return VALID_EMOJIS.has(emoji) ? emoji : "🎁";
+      }
+
+      function safeTreeId(id) {
+        if (!id || typeof id !== "string") return null;
+        const cleaned = id.trim();
+        return /^[a-zA-Z0-9_-]{6,40}$/.test(cleaned) ? cleaned : null;
+      }
+
+      function generateTreeId() {
+        const bytes = new Uint8Array(12);
+        crypto.getRandomValues(bytes);
+        const hex = Array.from(bytes, (b) =>
+          b.toString(16).padStart(2, "0"),
+        ).join("");
+        return "t_" + hex;
+      }
+
+      function getGiftSVG(styleId) {
+        const validId = safeStyle(styleId);
+        const s = GIFT_STYLES.find((g) => g.id === validId) || GIFT_STYLES[0];
+        return `
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="16" y="42" width="68" height="48" rx="6" fill="${s.box}"/>
+          <rect x="44" y="42" width="12" height="48" fill="${s.ribbon}"/>
+          <rect x="11" y="28" width="78" height="18" rx="5" fill="${s.lid}"/>
+          <rect x="44" y="28" width="12" height="18" fill="${s.ribbon}"/>
+          <path d="M50 28 C34 8, 18 18, 36 28 Z" fill="${s.ribbon}"/>
+          <path d="M50 28 C66 8, 82 18, 64 28 Z" fill="${s.ribbon}"/>
+          <circle cx="50" cy="27" r="5" fill="${s.ribbon}"/>
+        </svg>
+      `;
+      }
+
+      function isUnlocked() {
+        return Date.now() >= TARGET_DATE;
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3200);
+      }
+
+      function switchView(view) {
+        document
+          .querySelectorAll(".view")
+          .forEach((v) => v.classList.remove("active"));
+        const target = document.getElementById(`view-${view}`);
+        if (target) target.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard
+            .writeText(text)
+            .then(() => showToast(successMsg))
+            .catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.opacity = "0";
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+          showToast(successMsg);
+        } catch {
+          showToast("انسخ اللينك يدوياً من المربع.");
+        }
+        document.body.removeChild(temp);
+      }
+
+      function renderShareLinks(treeId) {
+        const baseUrl = window.location.origin + window.location.pathname;
+        const sendUrl = `${baseUrl}?to=${encodeURIComponent(treeId)}`;
+        const myTreeUrl = `${baseUrl}?tree=${encodeURIComponent(treeId)}`;
+
+        document.getElementById("share-link-input").value = sendUrl;
+        document.getElementById("owner-link-input").value = myTreeUrl;
+        document.getElementById("whatsapp-share").href =
+          `https://wa.me/?text=${encodeURIComponent(`سيبلي رسالة وهدية تحت شجرة الكريسماس بتاعتي ومش هفتحها غير يوم 1 يناير 2027 🎄🎁:\n${sendUrl}`)}`;
+        document.getElementById("share-section").style.display = "block";
+      }
+
+      function subscribeToTree(treeId) {
+        const validId = safeTreeId(treeId);
+        if (!validId) return;
+
+        if (unsubscribeGifts) unsubscribeGifts();
+        currentTreeId = validId;
+
+        getDoc(doc(db, "trees", validId))
+          .then((snap) => {
+            if (!snap.exists()) {
+              document.getElementById("inbox-owner-name").textContent =
+                "غير موجودة";
+              document.getElementById("gifts-under-tree").textContent =
+                "تأكد من صحة رابط الشجرة.";
+              return;
+            }
+            const name = String(snap.data().ownerName || "صاحبك").slice(0, 60);
+            document.getElementById("inbox-owner-name").textContent = name;
+            localStorage.setItem("my_tree_id", validId);
+            localStorage.setItem("my_tree_name", name);
+            renderShareLinks(validId);
+          })
+          .catch(() => {});
+
+        const q = query(
+          collection(db, "trees", validId, "gifts"),
+          orderBy("createdAt", "desc"),
+        );
+        unsubscribeGifts = onSnapshot(
+          q,
+          (snapshot) => {
+            cachedGifts = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
+            renderGiftsUnderTree();
+          },
+          (err) => {
+            console.error(err);
+            const container = document.getElementById("gifts-under-tree");
+            container.textContent = "";
+            const div = document.createElement("div");
+            div.className = "empty-tree";
+            div.textContent =
+              "تعذر تحميل الهدايا. تأكد من تفعيل Firestore وقواعد Rules.";
+            container.appendChild(div);
+          },
+        );
+      }
+
+      function renderGiftsUnderTree() {
+        const unlocked = isUnlocked();
+        document.getElementById("total-gifts-count").textContent = String(
+          cachedGifts.length,
+        );
+        document.getElementById("header-count").textContent = String(
+          cachedGifts.length,
+        );
+        document.getElementById("lock-status-text").textContent = unlocked
+          ? "🎉 كل سنة وإنت طيب! دوس على أي علبة عشان تفتح رسالتك"
+          : "الهدايا مقفولة لحد ليلة رأس السنة 1 يناير 2027";
+
+        const container = document.getElementById("gifts-under-tree");
+        container.innerHTML = "";
+
+        if (!cachedGifts.length) {
+          const empty = document.createElement("div");
+          empty.className = "empty-tree";
+          empty.textContent =
+            "مفيش هدايا تحت الشجرة لسه... ابعت اللينك لصحابك! 🎁";
+          container.appendChild(empty);
+          return;
+        }
+
+        cachedGifts.forEach((g) => {
+          const item = document.createElement("div");
+          item.className = "gift-item";
+
+          const badge = document.createElement("div");
+          badge.className = "gift-lock-badge";
+          badge.textContent = unlocked ? safeEmoji(g.emoji) : "🔒";
+
+          const svgWrap = document.createElement("div");
+          svgWrap.innerHTML = getGiftSVG(g.giftStyle);
+
+          const label = document.createElement("div");
+          label.className = "gift-label";
+          label.textContent = String(g.sender || "مجهول").slice(0, 60);
+
+          item.appendChild(badge);
+          item.appendChild(svgWrap);
+          item.appendChild(label);
+          item.addEventListener("click", () => openGiftModal(g.id));
+          container.appendChild(item);
+        });
+      }
+
+      function openGiftModal(id) {
+        if (!isUnlocked()) {
+          showToast("الهدية مقفولة لحد يوم 1 يناير 2027 الساعة 12:00 🔒");
+          return;
+        }
+        const gift = cachedGifts.find((g) => g.id === id);
+        if (!gift) return;
+        document.getElementById("modal-gift-icon").innerHTML = getGiftSVG(
+          gift.giftStyle,
+        );
+        document.getElementById("modal-sender").textContent =
+          `${safeEmoji(gift.emoji)} من: ${String(gift.sender || "مجهول").slice(0, 60)}`;
+        document.getElementById("modal-message").textContent = String(
+          gift.message || "",
+        ).slice(0, 1500);
+        document.getElementById("gift-modal").classList.add("open");
+        launchConfetti();
+      }
+
+      // Event Listeners
+      document
+        .getElementById("nav-home")
+        .addEventListener("click", () => switchView("home"));
+      document.getElementById("nav-inbox").addEventListener("click", () => {
+        if (currentTreeId) switchView("inbox");
+        else switchView("home");
+      });
+      document
+        .getElementById("back-to-share-btn")
+        .addEventListener("click", () => switchView("home"));
+      document
+        .getElementById("go-to-my-tree-btn")
+        .addEventListener("click", () => switchView("inbox"));
+      document
+        .getElementById("make-my-own-btn")
+        .addEventListener("click", () => {
+          window.history.replaceState({}, "", window.location.pathname);
+          switchView("home");
+        });
+
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("capsule_theme", next);
+        document.getElementById("theme-toggle").textContent =
+          next === "dark" ? "☀️ فاتح" : "🌙 غامق";
+      });
+
+      document
+        .getElementById("anonymous-check")
+        .addEventListener("change", (e) => {
+          document.getElementById("sender-name-group").style.display = e.target
+            .checked
+            ? "none"
+            : "block";
+        });
+
+      document
+        .getElementById("copy-share-btn")
+        .addEventListener("click", () => {
+          copyText(
+            document.getElementById("share-link-input").value,
+            "تم نسخ لينك صحابك! ✅",
+          );
+        });
+
+      document
+        .getElementById("copy-owner-btn")
+        .addEventListener("click", () => {
+          copyText(
+            document.getElementById("owner-link-input").value,
+            "تم نسخ لينك شجرتك الخاص! ✅",
+          );
+        });
+
+      document
+        .getElementById("close-modal-btn")
+        .addEventListener("click", () => {
+          document.getElementById("gift-modal").classList.remove("open");
+        });
+      document.getElementById("gift-modal").addEventListener("click", (e) => {
+        if (e.target.id === "gift-modal")
+          document.getElementById("gift-modal").classList.remove("open");
+      });
+
+      document
+        .getElementById("create-tree-btn")
+        .addEventListener("click", async () => {
+          const name = document
+            .getElementById("owner-name")
+            .value.trim()
+            .slice(0, 60);
+          if (!name) {
+            showToast("اكتب اسمك الأول يا صاحبي!");
+            return;
+          }
+          const btn = document.getElementById("create-tree-btn");
+          btn.disabled = true;
+          btn.textContent = "جاري إنشاء الشجرة...";
+
+          try {
+            const treeId = generateTreeId();
+            await setDoc(doc(db, "trees", treeId), {
+              ownerName: name,
+              createdAt: serverTimestamp(),
+            });
+            localStorage.setItem("my_tree_id", treeId);
+            localStorage.setItem("my_tree_name", name);
+            renderShareLinks(treeId);
+            subscribeToTree(treeId);
+            showToast("تم إنشاء شجرتك بنجاح! 🎄");
+          } catch (err) {
+            console.error(err);
+            showToast("حصل خطأ! تأكد من نشر قواعد Firestore Rules.");
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "🎄 أنشئ شجرتي وخذ اللينك";
+          }
+        });
+
+      document
+        .getElementById("send-gift-btn")
+        .addEventListener("click", async () => {
+          if (Date.now() - lastSendTime < 4000) {
+            showToast("استنى ثواني قبل ما تبعت هدية تانية.");
+            return;
+          }
+          const message = document
+            .getElementById("sender-message")
+            .value.trim()
+            .slice(0, 1500);
+          if (!message) {
+            showToast("اكتب رسالة الأول قبل ما تبعت الهدية!");
+            return;
+          }
+          if (!targetTreeId) {
+            showToast("رابط الشجرة غير صالح.");
+            return;
+          }
+
+          const isAnon = document.getElementById("anonymous-check").checked;
+          const rawName = document
+            .getElementById("sender-name")
+            .value.trim()
+            .slice(0, 60);
+          const sender = isAnon || !rawName ? "مجهول" : rawName;
+
+          const btn = document.getElementById("send-gift-btn");
+          btn.disabled = true;
+          btn.textContent = "جاري وضع الهدية...";
+
+          try {
+            await addDoc(collection(db, "trees", targetTreeId, "gifts"), {
+              sender,
+              message,
+              giftStyle: safeStyle(selectedGiftStyle),
+              emoji: safeEmoji(selectedEmoji),
+              createdAt: serverTimestamp(),
+            });
+            lastSendTime = Date.now();
+            document.getElementById("sender-message").value = "";
+            document.getElementById("sender-name").value = "";
+            document.getElementById("sent-success-box").style.display = "block";
+            showToast("هديتك اتحطت تحت الشجرة بنجاح! 🎁");
+            launchConfetti();
+          } catch (err) {
+            console.error(err);
+            showToast("حصل خطأ أثناء الإرسال! تأكد من قواعد Firestore Rules.");
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "🎁 حط الهدية تحت الشجرة";
+          }
+        });
+
+      // Init Pickers
+      const giftPicker = document.getElementById("gift-picker");
+      GIFT_STYLES.forEach((g) => {
+        const opt = document.createElement("div");
+        opt.className = `gift-option ${g.id === selectedGiftStyle ? "selected" : ""}`;
+        opt.innerHTML = `${getGiftSVG(g.id)}<span></span>`;
+        opt.querySelector("span").textContent = g.name;
+        opt.addEventListener("click", () => {
+          selectedGiftStyle = g.id;
+          giftPicker
+            .querySelectorAll(".gift-option")
+            .forEach((o) => o.classList.remove("selected"));
+          opt.classList.add("selected");
+        });
+        giftPicker.appendChild(opt);
+      });
+
+      const emojiPicker = document.getElementById("emoji-picker");
+      EMOJIS.forEach((e) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `emoji-btn ${e === selectedEmoji ? "selected" : ""}`;
+        btn.textContent = e;
+        btn.addEventListener("click", () => {
+          selectedEmoji = e;
+          emojiPicker
+            .querySelectorAll(".emoji-btn")
+            .forEach((o) => o.classList.remove("selected"));
+          btn.classList.add("selected");
+        });
+        emojiPicker.appendChild(btn);
+      });
+
+      // Theme Init
+      const savedTheme =
+        localStorage.getItem("capsule_theme") === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      document.getElementById("theme-toggle").textContent =
+        savedTheme === "dark" ? "☀️ فاتح" : "🌙 غامق";
+
+      // Route Handling
+      const params = new URLSearchParams(window.location.search);
+      const toId = safeTreeId(params.get("to"));
+      const treeIdParam = safeTreeId(params.get("tree"));
+
+      if (toId) {
+        targetTreeId = toId;
+        switchView("send");
+        getDoc(doc(db, "trees", toId))
+          .then((snap) => {
+            if (snap.exists()) {
+              document.getElementById("target-name-display").textContent =
+                String(snap.data().ownerName || "صاحبك").slice(0, 60);
+            } else {
+              showToast("الشجرة دي مش موجودة.");
+              switchView("home");
+            }
+          })
+          .catch(() => {});
+      } else if (treeIdParam) {
+        subscribeToTree(treeIdParam);
+        switchView("inbox");
+      } else {
+        const savedTreeId = safeTreeId(localStorage.getItem("my_tree_id"));
+        const savedName = localStorage.getItem("my_tree_name");
+        if (savedTreeId) {
+          if (savedName)
+            document.getElementById("owner-name").value = String(
+              savedName,
+            ).slice(0, 60);
+          subscribeToTree(savedTreeId);
+        }
+      }
+
+      // Countdown
+      function updateCountdown() {
+        const diff = Math.max(0, TARGET_DATE - Date.now());
+        document.getElementById("cd-days").textContent = String(
+          Math.floor(diff / 86400000),
+        ).padStart(2, "0");
+        document.getElementById("cd-hours").textContent = String(
+          Math.floor((diff / 3600000) % 24),
+        ).padStart(2, "0");
+        document.getElementById("cd-mins").textContent = String(
+          Math.floor((diff / 60000) % 60),
+        ).padStart(2, "0");
+        document.getElementById("cd-secs").textContent = String(
+          Math.floor((diff / 1000) % 60),
+        ).padStart(2, "0");
+        if (diff === 0) renderGiftsUnderTree();
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Ambient Gold Particles
+      const pCanvas = document.getElementById("particles-canvas");
+      const pCtx = pCanvas.getContext("2d");
+      let pw,
+        ph,
+        particles = [];
+      function resizeP() {
+        pw = pCanvas.width = window.innerWidth;
+        ph = pCanvas.height = window.innerHeight;
+      }
+      window.addEventListener("resize", resizeP);
+      resizeP();
+      for (let i = 0; i < 42; i++) {
+        particles.push({
+          x: Math.random() * pw,
+          y: Math.random() * ph,
+          r: Math.random() * 2.2 + 0.8,
+          dy: Math.random() * 0.45 + 0.15,
+          dx: (Math.random() - 0.5) * 0.25,
+          alpha: Math.random() * 0.5 + 0.2,
+        });
+      }
+      (function drawP() {
+        pCtx.clearRect(0, 0, pw, ph);
+        particles.forEach((p) => {
+          pCtx.beginPath();
+          pCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          pCtx.fillStyle = `rgba(212, 175, 55, ${p.alpha})`;
+          pCtx.fill();
+          p.y += p.dy;
+          p.x += p.dx;
+          if (p.y > ph) {
+            p.y = -5;
+            p.x = Math.random() * pw;
+          }
+        });
+        requestAnimationFrame(drawP);
+      })();
+
+      // Confetti Burst
+      function launchConfetti() {
+        const c = document.getElementById("confetti-canvas");
+        const ctx = c.getContext("2d");
+        c.width = window.innerWidth;
+        c.height = window.innerHeight;
+        const colors = ["#d4af37", "#ffd700", "#e74c3c", "#2ecc71", "#f5f3ee"];
+        let pieces = Array.from({ length: 85 }, () => ({
+          x: c.width / 2,
+          y: c.height / 2,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 0.7) * 14,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          life: 90,
+        }));
+        (function frame() {
+          ctx.clearRect(0, 0, c.width, c.height);
+          pieces = pieces.filter((p) => p.life > 0);
+          pieces.forEach((p) => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.28;
+            p.life--;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.size, p.size);
+          });
+          if (pieces.length) requestAnimationFrame(frame);
+        })();
+      }
+    </script>
+  </body>
+</html>
